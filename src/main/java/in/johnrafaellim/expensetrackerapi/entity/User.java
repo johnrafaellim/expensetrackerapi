@@ -1,6 +1,7 @@
 package in.johnrafaellim.expensetrackerapi.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -26,10 +27,10 @@ public class User {
     @Column(unique = true)
     private String email;
 
-    @JsonIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
-    private Long age;
+    private Integer age;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     @CreationTimestamp
