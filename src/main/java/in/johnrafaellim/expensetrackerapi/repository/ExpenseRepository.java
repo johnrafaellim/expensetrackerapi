@@ -18,4 +18,6 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
     Page<Expense> findByNameContaining(String name, Pageable page);
     // SELECT * FROM tbl_expense WHERE date BETWEEN 'startDate' AND 'endDate'
     Page<Expense> findByDateBetween(LocalDate date, LocalDate date2, Pageable pageable);
+    // SELECT * FROM tbl_expense WHERE user_id=?
+    Page<Expense> findByUserId(Long userId, Pageable page);
 }
