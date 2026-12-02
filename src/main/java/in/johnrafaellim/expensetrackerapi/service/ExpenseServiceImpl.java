@@ -17,6 +17,9 @@ import in.johnrafaellim.expensetrackerapi.entity.Expense;
 public class ExpenseServiceImpl implements ExpenseService {
 
     @Autowired
+    private UserService userService;
+
+    @Autowired
     private ExpenseRepository expenseRepo;
 
     @Override
@@ -45,6 +48,7 @@ public class ExpenseServiceImpl implements ExpenseService {
 
     @Override
     public Expense saveExpenseDetails(Expense expense) {
+        expense.setUser(userService.getLoggedInUser());
         return expenseRepo.save(expense);
     }
 
