@@ -6,10 +6,15 @@ import in.johnrafaellim.expensetrackerapi.exception.ItemAlreadyExistsException;
 import in.johnrafaellim.expensetrackerapi.exception.ResourceNotFoundException;
 import in.johnrafaellim.expensetrackerapi.repository.UserRepository;
 import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 
+import java.nio.file.attribute.UserPrincipalNotFoundException;
 import java.util.Optional;
 
 @Service
@@ -57,6 +62,20 @@ public class UserServiceImpl implements UserService{
     public void delete(Long id) {
         User user = read(id);
         userRepo.delete(user);
+    }
+
+    @Override
+    public User getLoggedInUser() {
+        Authentication authentication =  SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null || !authentication.isAuthenticated()
+                || authentication instanceof AnonymousAuthenticationToken) {
+            throw new AuthenticationCredentialsNotFoundException("No authenticated user found");
+        }
+
+        String email = authentication.getName();
+
+        return userRepo.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("User not found for the email: " + email));
     }
 
 }
