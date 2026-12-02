@@ -30,6 +30,7 @@ public class User {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
+    @Column(name = "age")
     private Integer age;
 
     @Column(name = "created_at", nullable = false, updatable = false)
