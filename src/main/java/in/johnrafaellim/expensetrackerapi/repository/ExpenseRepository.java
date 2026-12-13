@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
 @Repository
 public interface ExpenseRepository extends JpaRepository<Expense, Long> {
@@ -20,4 +21,6 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
     Page<Expense> findByDateBetween(LocalDate date, LocalDate date2, Pageable pageable);
     // SELECT * FROM tbl_expense WHERE user_id=?
     Page<Expense> findByUserId(Long userId, Pageable page);
+    // SLECT * FROM tlb_expense WHERE user_id=? AND id=?
+    Optional<Expense> findByUserIdAndId(Long userId, Long expenseId);
 }
