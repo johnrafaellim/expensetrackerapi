@@ -13,14 +13,15 @@ import java.util.Optional;
 @Repository
 public interface ExpenseRepository extends JpaRepository<Expense, Long> {
 
-    // SELECT * FROM tbl_expenses WHERE category=?
-    Page<Expense> findByCategory(String category, Pageable page);
-    // SELECT * FROM tbl_expense WHERE name LIKE '%keyword'
-    Page<Expense> findByNameContaining(String name, Pageable page);
-    // SELECT * FROM tbl_expense WHERE date BETWEEN 'startDate' AND 'endDate'
-    Page<Expense> findByDateBetween(LocalDate date, LocalDate date2, Pageable pageable);
+    // SELECT * FROM tbl_expenses WHERE user_id=? AND category=?
+    Page<Expense> findByUserIdAndCategory(Long userId, String category, Pageable pageable);
+    // SELECT * FROM tbl_expenses WHERE user_id? AND LIKE `%keyword%`
+    Page<Expense> findByUserIdAndNameContaining(Long userId, String keyword, Pageable pageable);
+    // SELECT * FROM tbl_expenses WHERE user_id=? AND date BETWEEN 'startDate' AND 'endDate'
+    Page<Expense> findByUserIdAndDateBetween(Long userId, LocalDate startDate, LocalDate endDate, Pageable pageable);
     // SELECT * FROM tbl_expense WHERE user_id=?
     Page<Expense> findByUserId(Long userId, Pageable page);
     // SLECT * FROM tlb_expense WHERE user_id=? AND id=?
     Optional<Expense> findByUserIdAndId(Long userId, Long expenseId);
+
 }
