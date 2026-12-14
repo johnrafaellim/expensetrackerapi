@@ -41,13 +41,14 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public User read(Long id) throws ResourceNotFoundException {
-        return userRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("User not found for the id: " + id));
+    public User readUser() throws ResourceNotFoundException {
+        Long userId = getLoggedInUser().getId();
+        return userRepo.findById(userId).orElseThrow(() -> new ResourceNotFoundException("User not found for the id: " + userId));
     }
 
     @Override
-    public User update(User userUpdates, Long id) throws ResourceNotFoundException {
-        User existingUser = read(id);
+    public User updateUser(User userUpdates) throws ResourceNotFoundException {
+        User existingUser = readUser();
 
         Optional.ofNullable(userUpdates.getName()).ifPresent(existingUser::setName);
         Optional.ofNullable(userUpdates.getEmail()).ifPresent(existingUser::setEmail);
@@ -59,8 +60,8 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public void delete(Long id) {
-        User user = read(id);
+    public void deleteUser() {
+        User user = readUser();
         userRepo.delete(user);
     }
 
