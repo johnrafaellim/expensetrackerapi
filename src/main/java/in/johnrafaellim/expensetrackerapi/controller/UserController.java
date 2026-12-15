@@ -18,18 +18,17 @@ public class UserController {
     private UserService userService;
 
     @GetMapping("/profile")
-    public ResponseEntity<User> get(@PathVariable Long id) {
+    public ResponseEntity<User> readUser() {
         return new ResponseEntity<User>(userService.readUser(), HttpStatus.OK);
     }
 
     @PutMapping("/profile")
-    public ResponseEntity<User> update(@RequestBody User user, @PathVariable Long id) {
-        User updatedUser = userService.updateUser(user);
-        return new ResponseEntity<User>(updatedUser, HttpStatus.OK);
+    public ResponseEntity<User> updateUser(@RequestBody User user) {
+        return new ResponseEntity<User>(userService.updateUser(user), HttpStatus.OK);
     }
 
     @DeleteMapping("/deactivate")
-    public ResponseEntity<HttpStatus> delete() throws ResourceNotFoundException {
+    public ResponseEntity<HttpStatus> deleteUser() {
         userService.deleteUser();
         return new ResponseEntity<HttpStatus>(HttpStatus.NO_CONTENT);
     }
